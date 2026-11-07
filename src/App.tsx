@@ -58,7 +58,7 @@ function Nav({ theme, toggle, onPalette }: { theme: string; toggle: () => void; 
 }
 
 /* ---------- hero ---------- */
-const GREET = [{ t: "Hello, I’m Bouchair Mouad Nacerellah.", d: "ltr" }, { t: "Bonjour, je suis Bouchair Mouad Nacerellah.", d: "ltr" }, { t: "مرحبا، أنا مواد.", d: "rtl" }];
+const GREET = [{ t: "Hello, I’m Bouchair Mouad Nacerellah.", d: "ltr" }, { t: "Bonjour, je suis Bouchair Mouad Nacerellah.", d: "ltr" }, { t: "مرحبا، أنا بوشعير معاذ نصر الله.", d: "rtl" }];
 const LINES = [{ w: ["Building"], hue: false }, { w: ["Intelligent", "Digital", "Experiences."], hue: true }];
 function Title() {
   const rm = useReducedMotion(); let k = 0;
