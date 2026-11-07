@@ -122,7 +122,7 @@ export function NeuralBg() {
 
 /* ---- DAWLA AI mini demo: answers only from Mouad's CV ---- */
 const KB = [
-  { q: "Who is Mouad?", k: ["who", "mouad", "about", "student", "yourself"], a: "Mouad Nacer-Ellah Bouchair is a third-year Computer Science Engineering student specializing in Artificial Intelligence at Badji Mokhtar University in Annaba, Algeria. He builds full-stack, AI-powered products." },
+  { q: "Who is Mouad?", k: ["who", "mouad", "about", "student", "yourself"], a: "Bouchair Mouad Nacerellah is a third-year Computer Science Engineering student specializing in Artificial Intelligence at Badji Mokhtar University in Annaba, Algeria. He builds full-stack, AI-powered products." },
   { q: "What has he built?", k: ["built", "project", "work", "product", "made"], a: "Two products: FAHAMNI, an AI-powered educational platform (I live inside it), and FindUni, a university guidance platform that helps students explore specializations and universities from their academic profile." },
   { q: "What is DAWLA AI?", k: ["dawla", "you", "assistant", "ai"], a: "I’m the assistant integrated into FAHAMNI: conversational support, reasoning and document/PDF help, built on LLM integration, RAG and contextual memory. This demo only answers from Mouad’s CV." },
   { q: "Which technologies?", k: ["tech", "stack", "skill", "python", "react", "tool", "language"], a: "Python, JavaScript and TypeScript; React, Tailwind CSS and Vite on the front; FastAPI, PostgreSQL and Supabase on the back; LLM integration and RAG for AI; Git, Docker and Vercel for tooling." },

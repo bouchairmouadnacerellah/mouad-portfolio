@@ -1,4 +1,4 @@
-# Mouad Bouchair — Portfolio (React + TypeScript + Vite + Framer Motion)
+# Bouchair Mouad Nacerellah — Portfolio (React + TypeScript + Vite + Framer Motion)
 
 ## Run
 ```

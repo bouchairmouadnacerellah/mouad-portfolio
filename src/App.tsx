@@ -58,7 +58,7 @@ function Nav({ theme, toggle, onPalette }: { theme: string; toggle: () => void; 
 }
 
 /* ---------- hero ---------- */
-const GREET = [{ t: "Hello, I’m Mouad Bouchair.", d: "ltr" }, { t: "Bonjour, je suis Mouad.", d: "ltr" }, { t: "مرحبا، أنا مواد.", d: "rtl" }];
+const GREET = [{ t: "Hello, I’m Bouchair Mouad Nacerellah.", d: "ltr" }, { t: "Bonjour, je suis Bouchair Mouad Nacerellah.", d: "ltr" }, { t: "مرحبا، أنا مواد.", d: "rtl" }];
 const LINES = [{ w: ["Building"], hue: false }, { w: ["Intelligent", "Digital", "Experiences."], hue: true }];
 function Title() {
   const rm = useReducedMotion(); let k = 0;
@@ -83,7 +83,7 @@ function Greeting() {
   const [g, setG] = useState(0);
   useEffect(() => { const t = setInterval(() => setG((x) => (x + 1) % GREET.length), 2800); return () => clearInterval(t); }, []);
   return (
-    <p className="hi" aria-label="Hi, I’m Mouad Bouchair.">
+    <p className="hi" aria-label="Hi, I’m Bouchair Mouad Nacerellah.">
       <AnimatePresence mode="wait">
         <motion.span key={g} dir={GREET[g].d} className={GREET[g].d === "rtl" ? "ar" : ""} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }}>{GREET[g].t}</motion.span>
       </AnimatePresence>

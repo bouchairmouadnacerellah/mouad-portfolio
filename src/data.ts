@@ -1,7 +1,7 @@
 // ✏️ Edit everything here. No code knowledge needed.
 export const PROFILE = {
-  name: "Mouad Bouchair",
-  fullName: "Mouad Nacer-Ellah Bouchair",
+  name: "Bouchair Mouad Nacerellah",
+  fullName: "Bouchair Mouad Nacerellah",
   location: "Annaba, Algeria",
   email: "bouchairmouadnacerellah@gmail.com",
   cv: "/Mouad_CV.pdf",
