@@ -4,6 +4,8 @@ import { PROFILE, NAV, PROJECTS } from "./data";
 
 export const fine = () => matchMedia("(hover:hover) and (pointer:fine)").matches;
 export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Phones/tablets: touch-first or narrow screens. Used to turn heavy effects off.
+export const lite = () => matchMedia("(hover:none), (pointer:coarse), (max-width:860px)").matches;
 
 /* ---- smooth scroll (Lenis) + anchor navigation ---- */
 let lenis: Lenis | null = null;
@@ -22,7 +24,7 @@ export function useSmooth() {
     };
     document.addEventListener("click", click);
     let id = 0;
-    if (!calm()) {
+    if (!calm() && !lite()) { // phones keep native scrolling: smoother and cheaper
       const l = new Lenis({ lerp: 0.1 }); lenis = l;
       const f = (t: number) => { l.raf(t); id = requestAnimationFrame(f); };
       id = requestAnimationFrame(f);
@@ -64,6 +66,7 @@ export function useMagnet() {
 export function Spot({ children, className = "", tilt = false }: { children: ReactNode; className?: string; tilt?: boolean }) {
   const r = useRef<HTMLDivElement>(null);
   const move = (e: RPE) => {
+    if (e.pointerType !== "mouse") return;
     const el = r.current!, b = el.getBoundingClientRect(), px = (e.clientX - b.left) / b.width, py = (e.clientY - b.top) / b.height;
     el.style.setProperty("--x", px * 100 + "%"); el.style.setProperty("--y", py * 100 + "%");
     if (tilt && fine() && !calm()) el.style.transform = `perspective(900px) rotateX(${(0.5 - py) * 8}deg) rotateY(${(px - 0.5) * 8}deg) translateY(-4px)`;
@@ -75,34 +78,44 @@ export function Spot({ children, className = "", tilt = false }: { children: Rea
 export function NeuralBg() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    const c = ref.current!, x = c.getContext("2d")!, host = c.parentElement!, still = calm();
+    const c = ref.current!, x = c.getContext("2d")!, host = c.parentElement!, still = calm(), phone = lite();
     type N = { x: number; y: number; vx: number; vy: number };
-    let w = 0, h = 0, raf = 0, ns: N[] = []; const m = { x: -999, y: -999 };
+    let w = 0, h = 0, raf = 0, ns: N[] = [], visible = true, last = -1e9; const m = { x: -999, y: -999 };
+    const maxNodes = phone ? 26 : 80, reach = phone ? 110 : 130, frame = phone ? 1000 / 30 : 0; // phones: 30 fps cap
     const size = () => {
-      const b = host.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+      const b = host.getBoundingClientRect(), d = phone ? 1 : Math.min(devicePixelRatio || 1, 2);
+      if (Math.abs(b.width - w) < 1 && Math.abs(b.height - h) < 1 && ns.length) return; // ignore URL-bar jitter
       w = b.width; h = b.height; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0);
-      ns = Array.from({ length: Math.round(Math.min(80, (w * h) / 16000)) }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35 }));
+      ns = Array.from({ length: Math.round(Math.min(maxNodes, (w * h) / (phone ? 22000 : 16000))) }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35 }));
     };
-    const draw = () => {
+    const draw = (t = 0) => {
+      if (!still) { if (visible) raf = requestAnimationFrame(draw); }
+      if (t - last < frame) return; last = t;
       x.clearRect(0, 0, w, h);
       const rgb = document.documentElement.dataset.theme === "light" ? "79,70,229" : "140,160,255";
+      x.fillStyle = `rgba(${rgb},.7)`;
       for (const a of ns) {
         if (!still) { a.x += a.vx + (m.x - a.x) * 0.0012; a.y += a.vy + (m.y - a.y) * 0.0012; if (a.x < 0 || a.x > w) a.vx *= -1; if (a.y < 0 || a.y > h) a.vy *= -1; }
-        x.fillStyle = `rgba(${rgb},.7)`; x.beginPath(); x.arc(a.x, a.y, 1.6, 0, 7); x.fill();
+        x.beginPath(); x.arc(a.x, a.y, 1.6, 0, 7); x.fill();
       }
       const link = (p: { x: number; y: number }, q: { x: number; y: number }, max: number, k: number) => {
         const d = Math.hypot(p.x - q.x, p.y - q.y); if (d > max) return;
         x.strokeStyle = `rgba(${rgb},${(1 - d / max) * k})`; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke();
       };
-      for (let i = 0; i < ns.length; i++) { for (let j = i + 1; j < ns.length; j++) link(ns[i], ns[j], 130, 0.3); link(ns[i], m, 190, 0.6); }
-      if (!still) raf = requestAnimationFrame(draw);
+      for (let i = 0; i < ns.length; i++) { for (let j = i + 1; j < ns.length; j++) link(ns[i], ns[j], reach, 0.3); if (!phone) link(ns[i], m, 190, 0.6); }
     };
-    const mv = (e: PointerEvent) => { const b = host.getBoundingClientRect(); m.x = e.clientX - b.left; m.y = e.clientY - b.top; };
+    const start = () => { if (!still && visible && !raf) raf = requestAnimationFrame(draw); };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    // Pause the animation when the hero is off screen or the tab is hidden (big battery/scroll win).
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting && !document.hidden; visible ? start() : stop(); });
+    const vis = () => { visible = !document.hidden; visible ? start() : stop(); };
+    const mv = (e: PointerEvent) => { if (e.pointerType !== "mouse") return; const b = host.getBoundingClientRect(); m.x = e.clientX - b.left; m.y = e.clientY - b.top; };
     const lv = () => { m.x = m.y = -999; };
-    size(); draw();
+    size(); draw(); if (!still) io.observe(host);
     const ro = new ResizeObserver(() => { size(); if (still) draw(); }); ro.observe(host);
+    document.addEventListener("visibilitychange", vis);
     host.addEventListener("pointermove", mv); host.addEventListener("pointerleave", lv);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); host.removeEventListener("pointermove", mv); host.removeEventListener("pointerleave", lv); };
+    return () => { stop(); io.disconnect(); ro.disconnect(); document.removeEventListener("visibilitychange", vis); host.removeEventListener("pointermove", mv); host.removeEventListener("pointerleave", lv); };
   }, []);
   return <canvas ref={ref} className="neural" aria-hidden="true" />;
 }
@@ -122,7 +135,7 @@ const NONE = "I only know what’s in Mouad’s CV. Try one of the questions abo
 type Msg = { from: "me" | "ai"; text: string };
 function Typed({ text, tick }: { text: string; tick: () => void }) {
   const [n, setN] = useState(calm() ? text.length : 0);
-  useEffect(() => { if (n >= text.length) return; const t = setTimeout(() => { setN(n + 2); tick(); }, 16); return () => clearTimeout(t); }, [n, text, tick]);
+  useEffect(() => { if (n >= text.length) return; const t = setTimeout(() => { setN(n + 3); tick(); }, 30); return () => clearTimeout(t); }, [n, text, tick]);
   return <>{text.slice(0, n)}</>;
 }
 export function DawlaChat() {

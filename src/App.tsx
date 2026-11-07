@@ -1,6 +1,6 @@
-import { useEffect, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion, useScroll, useSpring, useReducedMotion } from "framer-motion";
-import { Cursor, DawlaChat, NeuralBg, Palette, Spot, useMagnet, useSmooth } from "./fx";
+import { Cursor, DawlaChat, NeuralBg, Palette, Spot, fine, calm, useMagnet, useSmooth } from "./fx";
 import { PROFILE, NAV, ROLES, SKILLS, LANGUAGES, PROJECTS, DAWLA, EDUCATION, SERVICES, ACTIVITIES, type Project } from "./data";
 
 /* ---------- small helpers ---------- */
@@ -95,7 +95,7 @@ function Hero() {
   useEffect(() => { const t = setInterval(() => setR((x) => (x + 1) % ROLES.length), 2600); return () => clearInterval(t); }, []);
   const rise = (d: number) => ({ initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.7, delay: d, ease: "easeOut" as const } });
   return (
-    <section id="home" className="hero" onMouseMove={(e) => e.currentTarget.style.setProperty("--hx", String(Math.round((e.clientX / innerWidth) * 50)))}>
+    <section id="home" className="hero" onPointerMove={(e) => { if (e.pointerType === "mouse") e.currentTarget.style.setProperty("--hx", String(Math.round((e.clientX / innerWidth) * 50))); }}>
       <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
       <NeuralBg />
       <div className="wrap hero-grid">
@@ -128,7 +128,7 @@ function About() {
       <Reveal className="about-grid">
         <div className="prose">
           <p>I’m {PROFILE.fullName}, a third-year Computer Science Engineering student specializing in Artificial Intelligence at the University of Badji Mokhtar in Annaba. I’m drawn to the space where thoughtful software engineering meets intelligent systems.</p>
-          <p>I build full-stack, AI-powered applications that solve real student problems, not just classroom exercises. FAHAMNI brings learning and intelligent assistance together; FindUni helps students reconnect with lost belongings. I’m still learning, experimenting and turning curiosity into useful software.</p>
+          <p>I build full-stack, AI-powered applications that solve real student problems, not just classroom exercises. FAHAMNI brings learning and intelligent assistance together; FindUni helps students explore suitable specializations and universities. I’m still learning, experimenting and turning curiosity into useful software.</p>
         </div>
         <div><figure className="portrait"><div className="ring" aria-hidden="true" /><img src={PROFILE.photo} alt={`Portrait of ${PROFILE.fullName}`} width={420} height={420} loading="lazy" /><figcaption className="glass">{PROFILE.location}</figcaption></figure>
         <ul className="pills">{["AI-powered products", "Full-stack development", "Problem solving"].map((t) => <li key={t} className="glass">{t}</li>)}<li className="glass lang">{LANGUAGES}</li></ul></div>
@@ -288,7 +288,8 @@ export default function App() {
   const [pal, setPal] = useState(false);
   useSmooth(); useMagnet();
   const { scrollYProgress } = useScroll();
-  const bar = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
+  const spring = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
+  const bar = fine() ? spring : scrollYProgress; // phones: no spring, less work while scrolling
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     try { localStorage.setItem("theme", theme); } catch { /* ignore */ }
@@ -297,15 +298,21 @@ export default function App() {
     const k = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPal((p) => !p); } };
     addEventListener("keydown", k); return () => removeEventListener("keydown", k);
   }, []);
-  useEffect(() => { // subtle cursor glow (desktop only, via CSS)
-    const m = (e: MouseEvent) => { document.documentElement.style.setProperty("--mx", e.clientX + "px"); document.documentElement.style.setProperty("--my", e.clientY + "px"); };
-    window.addEventListener("mousemove", m); return () => window.removeEventListener("mousemove", m);
+  const glow = useRef<HTMLDivElement>(null);
+  useEffect(() => { // subtle cursor glow (desktop only); moves one element, no page-wide style recalculation
+    if (!fine() || calm()) return;
+    const el = glow.current; if (!el) return;
+    let raf = 0, x = 0, y = 0;
+    const paint = () => { raf = 0; el.style.transform = `translate(${x - 260}px,${y - 260}px)`; };
+    const m = (e: PointerEvent) => { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(paint); };
+    addEventListener("pointermove", m);
+    return () => { removeEventListener("pointermove", m); cancelAnimationFrame(raf); };
   }, []);
   return (
     <>
       <a href="#about" className="skip">Skip to content</a>
       <motion.div className="progress" style={{ scaleX: bar }} aria-hidden="true" />
-      <div className="cursor" aria-hidden="true" />
+      <div className="cursor" ref={glow} aria-hidden="true" />
       <Cursor />
       <Palette open={pal} onClose={() => setPal(false)} toggleTheme={() => setTheme(theme === "dark" ? "light" : "dark")} />
       <Nav theme={theme} toggle={() => setTheme(theme === "dark" ? "light" : "dark")} onPalette={() => setPal(true)} />

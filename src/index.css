@@ -219,3 +219,27 @@ h1{font-size:clamp(2.3rem,4.8vw,4.1rem)}
 .nav-actions .burger{display:none}
 @media (max-width:860px){.nav-actions .burger{display:flex}.hero-grid{grid-template-columns:minmax(0,1fr)}}
 .dc{width:100%}
+
+/* ===== performance pass (phones first) ===== */
+/* Aurora: soft radial gradients instead of huge blur() filters (same look, far cheaper to paint) */
+.aurora i{filter:none;opacity:.55;will-change:transform}
+.aurora i:nth-child(1){background:radial-gradient(circle,var(--blue),transparent 68%)}
+.aurora i:nth-child(2){background:radial-gradient(circle,var(--violet),transparent 68%)}
+.aurora i:nth-child(3){background:radial-gradient(circle,#1e3a8a,transparent 68%)}
+:root[data-theme="light"] .aurora i{opacity:.3}
+/* Remove tap delay / grey flash on touch */
+a,button,input,textarea,.tab,.chip{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* Permanent GPU layers only while a card is hovered with a mouse */
+.spot{will-change:auto}
+@media (hover:hover) and (pointer:fine){.spot:hover{will-change:transform}}
+/* Phones / touch: no backdrop blur, no infinite animations, lighter shadows */
+@media (hover:none),(pointer:coarse),(max-width:860px){
+  .glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--bg2) 80%,transparent)}
+  .nav.glass{background:color-mix(in srgb,var(--bg2) 94%,transparent)}
+  .aurora i{animation:none;will-change:auto}
+  .ring{animation:none;filter:blur(16px);opacity:.4}
+  .project.fahamni,.project.finduni,.dc{box-shadow:none}
+  .btn,.btn:hover{box-shadow:0 6px 18px -10px rgba(99,102,241,.8)}
+  .spot::before{display:none}
+  .spot{transition:border-color .2s}
+}

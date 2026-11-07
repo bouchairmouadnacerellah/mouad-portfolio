@@ -26,3 +26,10 @@ Push to a GitHub repo → vercel.com → Add New Project → select it → Deplo
 `src/data.ts` describes FindUni as a university guidance platform (as in your CV). If your live app is the lost-and-found version, edit the `finduni` block's tagline, description and features.
 ## CV
 Replace `public/Mouad_CV.pdf` with a newer file keeping the same name.
+
+## Updating (Windows PowerShell)
+Put `deploy.ps1` in the project folder and the update zip in Downloads, then:
+```
+powershell -ExecutionPolicy Bypass -File .\deploy.ps1
+```
+It unpacks the zip over the project (keeps `.env`, `.git`, `node_modules`), runs `npm run build`, pushes to GitHub, then deploys with `vercel --prod`.
