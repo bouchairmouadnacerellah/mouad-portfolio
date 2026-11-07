@@ -29,7 +29,7 @@ export interface Project {
   name: string; tagline: string; description: string;
   features: string[]; tech: string[];
   live: string; repo: string; // empty repo => disabled "Source coming soon"
-  image?: string; // optional: put a screenshot in /public and set e.g. "/fahamni.png"
+  image?: string; imageSize?: [number, number]; // screenshot in /public + its width/height (avoids layout shift)
 }
 
 export const PROJECTS: Project[] = [
@@ -39,15 +39,16 @@ export const PROJECTS: Project[] = [
     features: ["AI student assistant (DAWLA AI)", "PDF and document intelligence", "Course and resource organization", "Academic planning tools", "Pomodoro productivity", "Responsive, student-focused interface"],
     tech: ["React", "TypeScript", "JavaScript", "Tailwind CSS", "Python", "FastAPI", "Supabase", "PostgreSQL", "Vercel"],
     live: "https://fahamni-ruddy.vercel.app",
+    image: "/fahamni.webp", imageSize: [1200, 565],
     repo: "https://github.com/bouchairmouadnacerellah/FAHAMNI",
   },
   {
-    id: "finduni", logo: "/finduni-icon.png", name: "FindUni", tagline: "Find the right specialization and university",
-    // NOTE: if FindUni is actually your lost-and-found app, change this block (see README).
-    description: "An independent university guidance platform that helps students explore suitable academic specializations and universities by analyzing academic profiles, averages, interests and aptitudes, with intelligent recommendation support.",
-    features: ["Academic profile and average analysis", "Interests and aptitudes matching", "Intelligent recommendations", "Web and mobile application (Capacitor + Android)"],
+    id: "finduni", logo: "/finduni-icon.png", name: "FindUni", tagline: "Lost and found for the university campus",
+    description: "A campus platform where students report lost or found objects and make it easier to return them to their owners.",
+    features: ["Lost and found object listings", "Interactive campus map of reported places", "Matches between lost and found reports", "Notifications and request tracking", "Web and mobile application (Capacitor + Android)"],
     tech: ["React", "TypeScript", "Python", "FastAPI", "Supabase", "PostgreSQL", "Tailwind CSS", "Capacitor", "Android"],
     live: "https://find-uni-lac.vercel.app",
+    image: "/finduni.webp", imageSize: [1200, 534],
     repo: "https://github.com/bouchairmouadnacerellah/FindUni",
   },
 ];

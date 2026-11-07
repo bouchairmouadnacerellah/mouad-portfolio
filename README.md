@@ -23,7 +23,7 @@ On Vercel add the same variable in Project Settings → Environment Variables.
 Push to a GitHub repo → vercel.com → Add New Project → select it → Deploy (Vite is auto-detected).
 
 ## FindUni description
-`src/data.ts` describes FindUni as a university guidance platform (as in your CV). If your live app is the lost-and-found version, edit the `finduni` block's tagline, description and features.
+FindUni is described as the campus lost-and-found platform (matches the live app). The CV PDF still says "university guidance": update it so both agree.
 ## CV
 Replace `public/Mouad_CV.pdf` with a newer file keeping the same name.
 

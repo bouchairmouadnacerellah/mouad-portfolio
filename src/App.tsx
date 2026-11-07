@@ -128,7 +128,7 @@ function About() {
       <Reveal className="about-grid">
         <div className="prose">
           <p>I’m {PROFILE.fullName}, a third-year Computer Science Engineering student specializing in Artificial Intelligence at the University of Badji Mokhtar in Annaba. I’m drawn to the space where thoughtful software engineering meets intelligent systems.</p>
-          <p>I build full-stack, AI-powered applications that solve real student problems, not just classroom exercises. FAHAMNI brings learning and intelligent assistance together; FindUni helps students explore suitable specializations and universities. I’m still learning, experimenting and turning curiosity into useful software.</p>
+          <p>I build full-stack, AI-powered applications that solve real student problems, not just classroom exercises. FAHAMNI brings learning and intelligent assistance together; FindUni helps students report lost or found objects on campus and get them back to their owners. I’m still learning, experimenting and turning curiosity into useful software.</p>
         </div>
         <div><figure className="portrait"><div className="ring" aria-hidden="true" /><img src={PROFILE.photo} alt={`Portrait of ${PROFILE.fullName}`} width={420} height={420} loading="lazy" /><figcaption className="glass">{PROFILE.location}</figcaption></figure>
         <ul className="pills">{["AI-powered products", "Full-stack development", "Problem solving"].map((t) => <li key={t} className="glass">{t}</li>)}<li className="glass lang">{LANGUAGES}</li></ul></div>
@@ -159,7 +159,7 @@ function Skills() {
 
 /* ---------- projects ---------- */
 function Mock({ p }: { p: Project }) {
-  if (p.image) return <img className="shot" src={p.image} alt={`${p.name} screenshot`} loading="lazy" />;
+  if (p.image) return <img className="shot" src={p.image} alt={`${p.name} interface`} width={p.imageSize?.[0]} height={p.imageSize?.[1]} loading="lazy" decoding="async" />;
   return (
     <div className="browser" aria-hidden="true">
       <div className="bar"><i /><i /><i /><span>{p.live.replace("https://", "")}</span></div>

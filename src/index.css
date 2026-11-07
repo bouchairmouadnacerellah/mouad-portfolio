@@ -174,8 +174,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 h1{font-size:clamp(2.5rem,6vw,4.8rem);margin-bottom:1.4rem}
 .tline{display:block}.tword{display:inline-block;overflow:hidden;white-space:nowrap;margin-right:.24em;vertical-align:top;padding-bottom:.12em}
 .ch{display:inline-block}
-.ch.hue{color:hsl(calc(222 + var(--hx,0) + var(--i)*4) 95% 70%)}
-:root[data-theme="light"] .ch.hue{color:hsl(calc(222 + var(--hx,0) + var(--i)*4) 85% 48%)}
+.ch.hue{color:hsl(calc(222 + var(--hx,0)*.6 + var(--i)*1.2) 95% 70%)}
+:root[data-theme="light"] .ch.hue{color:hsl(calc(222 + var(--hx,0)*.6 + var(--i)*1.2) 85% 48%)}
 .sub{font-size:1.1rem}
 /* chat */
 .dc{border-radius:26px;display:flex;flex-direction:column;height:min(470px,74vh);overflow:hidden;box-shadow:0 30px 80px -40px rgba(99,102,241,.7)}
@@ -243,3 +243,14 @@ a,button,input,textarea,.tab,.chip{touch-action:manipulation;-webkit-tap-highlig
   .spot::before{display:none}
   .spot{transition:border-color .2s}
 }
+
+/* ===== phone layout fixes ===== */
+/* Clip (not scroll) any horizontal overflow so Chrome Android never zooms the page out */
+html,body{max-width:100%;overflow-x:clip}
+main{overflow-x:clip}
+/* Screenshots in project cards */
+.shot{display:block;height:auto;border:1px solid var(--line);box-shadow:0 18px 50px -28px rgba(0,0,0,.6)}
+/* Greeting: balanced lines, smaller Arabic name, reserved height so the layout does not jump */
+.who .hi{text-wrap:balance}
+.who .hi .ar{font-size:1.12rem;line-height:1.55}
+@media (max-width:860px){.who .hi{min-height:3.3em;align-items:flex-start}}
