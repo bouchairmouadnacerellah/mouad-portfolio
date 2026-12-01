@@ -25,7 +25,7 @@ export const SKILLS: Record<string, string[]> = {
 export const LANGUAGES = "Arabic (native) · French (conversational) · English (advanced)";
 
 export interface Project {
-  id: "fahamni" | "finduni"; logo: string;
+  id: "fahamni" | "finduni" | "persona"; logo: string;
   name: string; tagline: string; description: string;
   features: string[]; tech: string[];
   live: string; repo: string; // empty repo => disabled "Source coming soon"
@@ -50,6 +50,28 @@ export const PROJECTS: Project[] = [
     live: "https://find-uni-lac.vercel.app",
     image: "/finduni.webp", imageSize: [1200, 534],
     repo: "https://github.com/bouchairmouadnacerellah/FindUni",
+  },
+  {
+    id: "persona",
+    logo: "/persona-icon.svg",
+    name: "PERSONA",
+    tagline: "Understand yourself. Experience your world. Evolve.",
+    description: "An AI-powered human psychology and self-discovery platform designed to help people understand human behavior, explore themselves and grow through interactive digital experiences.",
+    features: [
+      "AI Companion for guided conversations",
+      "Community and shared experiences",
+      "Interactive 3D worlds",
+      "Human Lab and behavioral exploration",
+      "Learning and personal development",
+      "Personal progress and user experience"
+    ],
+    tech: [
+      "React", "TypeScript", "Vite", "Tailwind CSS",
+      "Python", "FastAPI", "Neon PostgreSQL",
+      "Neon Auth", "PWA"
+    ],
+    live: "https://persona-dawla.vercel.app",
+    repo: ""
   },
 ];
 

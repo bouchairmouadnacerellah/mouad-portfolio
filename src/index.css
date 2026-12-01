@@ -254,3 +254,80 @@ main{overflow-x:clip}
 .who .hi{text-wrap:balance}
 .who .hi .ar{font-size:1.12rem;line-height:1.55}
 @media (max-width:860px){.who .hi{min-height:3.3em;align-items:flex-start}}
+
+/* ===== PERSONA project identity ===== */
+.project.persona {
+  --pa: #a587ff;
+  box-shadow: 0 30px 80px -40px rgba(109,69,230,.55);
+}
+.m-persona {
+  position: relative;
+  min-height: 340px;
+  padding: 1.2rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #f4efff;
+  background:
+    radial-gradient(ellipse at 50% 40%,rgba(109,69,230,.35),transparent 60%),
+    linear-gradient(145deg,#171329,#090b17);
+}
+.mp-top {
+  position: absolute;
+  top: 1rem;
+  left: 1.2rem;
+  right: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  font-size: .85rem;
+}
+.mp-top small { color: #a587ff; font-size: .58rem; }
+.mp-orbit {
+  width: 116px;
+  height: 116px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(165,135,255,.65);
+  border-radius: 50%;
+  box-shadow: 0 0 45px rgba(109,69,230,.3);
+  margin: 1.4rem 0;
+}
+.mp-orbit i {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(165,135,255,.35);
+  border-radius: 50%;
+}
+.mp-orbit i:nth-child(2) {
+  inset: -10px;
+  border-style: dashed;
+  animation: spin 18s linear infinite;
+}
+.mp-orbit b { font-size: 1.15rem; letter-spacing: .18em; }
+.m-persona h4 { font-size: 1.65rem; color: white; }
+.m-persona>p { color: #bcb1d8; margin-top: .45rem; font-size: .8rem; }
+.mp-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .45rem;
+  margin-top: 1.3rem;
+}
+.mp-cards span {
+  padding: .4rem .7rem;
+  border: 1px solid rgba(165,135,255,.35);
+  border-radius: 999px;
+  background: rgba(109,69,230,.15);
+  font-size: .68rem;
+}
+@media (max-width:860px) {
+  .project.persona { box-shadow: none; }
+  .mp-orbit i:nth-child(2) { animation: none; }
+}
