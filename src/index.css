@@ -331,3 +331,19 @@ main{overflow-x:clip}
   .project.persona { box-shadow: none; }
   .mp-orbit i:nth-child(2) { animation: none; }
 }
+/* PERSONA brand logo */
+.p-head-persona img{
+  width:64px;
+  height:64px;
+  padding:5px;
+  border-radius:18px;
+  border:1px solid rgba(165,135,255,.55);
+  background:linear-gradient(145deg,rgba(165,135,255,.16),rgba(23,19,41,.92));
+  box-shadow:0 0 22px rgba(109,69,230,.22),inset 0 0 12px rgba(165,135,255,.08);
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+.p-head-persona img:hover{
+  transform:translateY(-2px) scale(1.04);
+  border-color:rgba(165,135,255,.9);
+  box-shadow:0 0 30px rgba(109,69,230,.38);
+}

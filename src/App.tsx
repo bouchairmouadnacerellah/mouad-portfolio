@@ -58,7 +58,7 @@ function Nav({ theme, toggle, onPalette }: { theme: string; toggle: () => void; 
 }
 
 /* ---------- hero ---------- */
-const GREET = [{ t: "Hello, I’m Bouchair Mouad Nacerellah.", d: "ltr" }, { t: "Bonjour, je suis Bouchair Mouad Nacerellah.", d: "ltr" }, { t: "مرحبا، أنا بوشعير معاذ نصر الله.", d: "rtl" }];
+const GREET = [{ t: "Hello, Iâ€™m Bouchair Mouad Nacerellah.", d: "ltr" }, { t: "Bonjour, je suis Bouchair Mouad Nacerellah.", d: "ltr" }, { t: "Ù…Ø±Ø­Ø¨Ø§ØŒ Ø£Ù†Ø§ Ø¨ÙˆØ´Ø¹ÙŠØ± Ù…Ø¹Ø§Ø° Ù†ØµØ± Ø§Ù„Ù„Ù‡.", d: "rtl" }];
 const LINES = [{ w: ["Building"], hue: false }, { w: ["Intelligent", "Digital", "Experiences."], hue: true }];
 function Title() {
   const rm = useReducedMotion(); let k = 0;
@@ -83,7 +83,7 @@ function Greeting() {
   const [g, setG] = useState(0);
   useEffect(() => { const t = setInterval(() => setG((x) => (x + 1) % GREET.length), 2800); return () => clearInterval(t); }, []);
   return (
-    <p className="hi" aria-label="Hi, I’m Bouchair Mouad Nacerellah.">
+    <p className="hi" aria-label="Hi, Iâ€™m Bouchair Mouad Nacerellah.">
       <AnimatePresence mode="wait">
         <motion.span key={g} dir={GREET[g].d} className={GREET[g].d === "rtl" ? "ar" : ""} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }}>{GREET[g].t}</motion.span>
       </AnimatePresence>
@@ -116,7 +116,7 @@ function Hero() {
         </div>
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.6 }}><DawlaChat /></motion.div>
       </div>
-      <p className="wrap motto">I don’t just study technology. I build solutions with it.</p>
+      <p className="wrap motto">I donâ€™t just study technology. I build solutions with it.</p>
     </section>
   );
 }
@@ -127,8 +127,8 @@ function About() {
     <Section id="about" title="Curiosity, translated into code.">
       <Reveal className="about-grid">
         <div className="prose">
-          <p>I’m {PROFILE.fullName}, a third-year Computer Science Engineering student specializing in Artificial Intelligence at the University of Badji Mokhtar in Annaba. I’m drawn to the space where thoughtful software engineering meets intelligent systems.</p>
-          <p>I build full-stack, AI-powered applications that solve real student problems, not just classroom exercises. FAHAMNI brings learning and intelligent assistance together; FindUni helps students report lost or found objects on campus and get them back to their owners. PERSONA explores human behavior, self-discovery and personal growth through AI-powered experiences. I’m still learning, experimenting and turning curiosity into useful software.</p>
+          <p>Iâ€™m {PROFILE.fullName}, a third-year Computer Science Engineering student specializing in Artificial Intelligence at the University of Badji Mokhtar in Annaba. Iâ€™m drawn to the space where thoughtful software engineering meets intelligent systems.</p>
+          <p>I build full-stack, AI-powered applications that solve real student problems, not just classroom exercises. FAHAMNI brings learning and intelligent assistance together; FindUni helps students report lost or found objects on campus and get them back to their owners. PERSONA explores human behavior, self-discovery and personal growth through AI-powered experiences. Iâ€™m still learning, experimenting and turning curiosity into useful software.</p>
         </div>
         <div><figure className="portrait"><div className="ring" aria-hidden="true" /><img src={PROFILE.photo} alt={`Portrait of ${PROFILE.fullName}`} width={420} height={420} loading="lazy" /><figcaption className="glass">{PROFILE.location}</figcaption></figure>
         <ul className="pills">{["AI-powered products", "Full-stack development", "Problem solving"].map((t) => <li key={t} className="glass">{t}</li>)}<li className="glass lang">{LANGUAGES}</li></ul></div>
@@ -168,7 +168,7 @@ function Mock({ p }: { p: Project }) {
           <div className="side"><b>FAHAMNI</b><u /><u /><u /><u /></div>
           <div className="chat">
             <div className="msg me">Explain this exercise step by step</div>
-            <div className="msg ai"><b>DAWLA AI</b>Let’s start with what the question asks…</div>
+            <div className="msg ai"><b>DAWLA AI</b>Letâ€™s start with what the question asksâ€¦</div>
             <div className="msg me">Summarize chapter 3 (PDF)</div>
             <div className="input" />
           </div>
@@ -202,7 +202,7 @@ function ProjectCard({ p, flip }: { p: Project; flip: boolean }) {
       <Spot className={`project glass ${p.id} ${flip ? "flip" : ""}`}>
         <div className="p-visual"><Mock p={p} /></div>
         <div className="p-body">
-          <div className="p-head"><img src={p.logo} alt="" width={56} height={56} /><h3>{p.name}</h3></div>
+          <div className={`p-head ${p.id === "persona" ? "p-head-persona" : ""}`}><img src={p.logo} alt={`${p.name} logo`} width={64} height={64} /><h3>{p.name}</h3></div>
           <p className="tagline">{p.tagline}</p>
           <p>{p.description}</p>
           {p.id === "fahamni" && (
@@ -230,7 +230,7 @@ const Education = () => (
   <Section id="education" title="A foundation. A direction.">
     <ol className="timeline">
       {EDUCATION.map((e) => (
-        <Reveal key={e.title}><li className={e.current ? "tl current" : "tl"}><h3>{e.title}{e.current && <em> · current</em>}</h3><p>{e.meta}</p></li></Reveal>
+        <Reveal key={e.title}><li className={e.current ? "tl current" : "tl"}><h3>{e.title}{e.current && <em> Â· current</em>}</h3><p>{e.meta}</p></li></Reveal>
       ))}
     </ol>
   </Section>
@@ -271,7 +271,7 @@ function Contact() {
     } catch { setStatus("error"); }
   }
   return (
-    <Section id="contact" title="Let’s build something great together." lead="Have an idea? Let’s build something amazing together. Open to internships, collaborations and interesting projects.">
+    <Section id="contact" title="Letâ€™s build something great together." lead="Have an idea? Letâ€™s build something amazing together. Open to internships, collaborations and interesting projects.">
       <Reveal className="contact-grid">
         <div className="reach">
           <p className="muted">{PROFILE.location}</p>
@@ -284,9 +284,9 @@ function Contact() {
           <label>Name<input name="name" autoComplete="name" required /></label>
           <label>Email<input name="email" type="email" autoComplete="email" required /></label>
           <label>Message<textarea name="message" rows={5} required /></label>
-          <button className="btn" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send message"}</button>
+          <button className="btn" disabled={status === "sending"}>{status === "sending" ? "Sendingâ€¦" : "Send message"}</button>
           <p className="status" role="status" aria-live="polite">
-            {err || (status === "ok" && "Message sent. Thank you!") || (status === "error" && `Couldn’t send. Email me at ${PROFILE.email} instead.`)}
+            {err || (status === "ok" && "Message sent. Thank you!") || (status === "error" && `Couldnâ€™t send. Email me at ${PROFILE.email} instead.`)}
           </p>
         </form>
       </Reveal>
@@ -333,7 +333,7 @@ export default function App() {
       </main>
       <footer className="footer">
         <div className="wrap foot">
-          <p>© {new Date().getFullYear()} {PROFILE.name}. Designed &amp; built by {PROFILE.name}.</p>
+          <p>Â© {new Date().getFullYear()} {PROFILE.name}. Designed &amp; built by {PROFILE.name}.</p>
           <div className="cta">
             <Ext className="icon-btn" href={PROFILE.github}><Icon n="github" /><span className="sr">GitHub</span></Ext>
             <Ext className="icon-btn" href={PROFILE.linkedin}><Icon n="linkedin" /><span className="sr">LinkedIn</span></Ext>
