@@ -71,6 +71,8 @@ export const PROJECTS: Project[] = [
       "Neon Auth", "PWA"
     ],
     live: "https://persona-dawla.vercel.app",
+    image: "/persona-dashboard.webp",
+    imageSize: [1917, 901],
     repo: ""
   },
 ];
