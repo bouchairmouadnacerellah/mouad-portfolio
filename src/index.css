@@ -347,3 +347,13 @@ main{overflow-x:clip}
   border-color:rgba(165,135,255,.9);
   box-shadow:0 0 30px rgba(109,69,230,.38);
 }
+
+/* Official PERSONA app icon extracted from the original poster */
+.p-head-persona img{
+  padding:0;
+  border:0;
+  background:transparent;
+  border-radius:20px;
+  object-fit:contain;
+  box-shadow:0 0 24px rgba(109,69,230,.28);
+}

@@ -53,7 +53,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "persona",
-    logo: "/persona-icon.svg",
+    logo: "/persona-logo.png",
     name: "PERSONA",
     tagline: "Understand yourself. Experience your world. Evolve.",
     description: "An AI-powered human psychology and self-discovery platform designed to help people understand human behavior, explore themselves and grow through interactive digital experiences.",
